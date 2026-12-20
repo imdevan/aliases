@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"runtime/debug"
+	"sort"
 	"strings"
 
 	"github.com/charmbracelet/bubbles/key"
@@ -344,6 +345,7 @@ func runAliasListing(aliases []domain.Alias, cfg domain.Config, aliasManager *al
 	listModel.Title = fmt.Sprintf("%s Aliases (%d)", icon.Bookmarks.String(), len(items))
 	listModel.SetShowStatusBar(false)
 	listModel.SetFilteringEnabled(true)
+	listModel.Filter = nameFirstFilter
 
 	model := aliasListModel{
 		list:       listModel,
@@ -364,6 +366,21 @@ func runAliasListing(aliases []domain.Alias, cfg domain.Config, aliasManager *al
 	}
 
 	return nil
+}
+
+// nameFirstFilter fuzzy-filters items and ranks matches on the alias name
+// (the first word of FilterValue) ahead of matches on other fields.
+func nameFirstFilter(term string, targets []string) []list.Rank {
+	ranks := list.DefaultFilter(term, targets)
+	lower := strings.ToLower(term)
+	nameMatch := func(r list.Rank) bool {
+		name := strings.ToLower(strings.SplitN(targets[r.Index], " ", 2)[0])
+		return strings.Contains(name, lower) || len(list.DefaultFilter(term, []string{name})) > 0
+	}
+	sort.SliceStable(ranks, func(i, j int) bool {
+		return nameMatch(ranks[i]) && !nameMatch(ranks[j])
+	})
+	return ranks
 }
 
 type aliasItem struct {

@@ -112,7 +112,7 @@ func TestNewListDelegate(t *testing.T) {
 		delegate := NewListDelegate(theme, opts)
 		
 		// Cast to DefaultDelegate to access fields
-		dd, ok := delegate.(list.DefaultDelegate)
+		dd, ok := delegate.(filterHighlightDelegate)
 		if !ok {
 			t.Fatal("Expected DefaultDelegate for non-metadata options")
 		}
@@ -132,7 +132,7 @@ func TestNewListDelegate(t *testing.T) {
 		opts := ListDelegateOptions{Spacing: "space"}
 		delegate := NewListDelegate(theme, opts)
 		
-		dd, ok := delegate.(list.DefaultDelegate)
+		dd, ok := delegate.(filterHighlightDelegate)
 		if !ok {
 			t.Fatal("Expected DefaultDelegate for non-metadata options")
 		}
@@ -170,7 +170,7 @@ func TestNewListDelegate(t *testing.T) {
 		opts := ListDelegateOptions{Spacing: "tight"}
 		delegate := NewListDelegate(theme, opts)
 		
-		dd, ok := delegate.(list.DefaultDelegate)
+		dd, ok := delegate.(filterHighlightDelegate)
 		if !ok {
 			t.Fatal("Expected DefaultDelegate for non-metadata options")
 		}
@@ -202,7 +202,7 @@ func TestNewListDelegate(t *testing.T) {
 		opts := ListDelegateOptions{Spacing: "invalid"}
 		delegate := NewListDelegate(theme, opts)
 		
-		dd, ok := delegate.(list.DefaultDelegate)
+		dd, ok := delegate.(filterHighlightDelegate)
 		if !ok {
 			t.Fatal("Expected DefaultDelegate for non-metadata options")
 		}
@@ -225,7 +225,7 @@ func TestNewListDelegate(t *testing.T) {
 		}
 		delegate := NewListDelegate(theme, opts)
 		
-		dd, ok := delegate.(list.DefaultDelegate)
+		dd, ok := delegate.(filterHighlightDelegate)
 		if !ok {
 			t.Fatal("Expected DefaultDelegate for non-metadata options")
 		}

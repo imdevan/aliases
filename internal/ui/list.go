@@ -1,7 +1,11 @@
 package ui
 
 import (
+	"fmt"
 	"io"
+	"strings"
+
+	"github.com/charmbracelet/x/ansi"
 
 	"github.com/charmbracelet/bubbles/key"
 	"github.com/charmbracelet/bubbles/list"
@@ -51,7 +55,7 @@ func ApplyListStyles(model *list.Model, theme Theme) {
 	model.Styles.ActivePaginationDot = model.Styles.ActivePaginationDot.Foreground(theme.Secondary)
 	model.Styles.InactivePaginationDot = model.Styles.InactivePaginationDot.Foreground(theme.Muted)
 	model.Styles.DividerDot = model.Styles.DividerDot.Foreground(theme.Muted)
-	
+
 	// Title style: primary color, bold, no background, left aligned
 	model.Styles.Title = model.Styles.Title.
 		Foreground(theme.Primary).
@@ -84,9 +88,9 @@ func NewListDelegate(theme Theme, opts ListDelegateOptions) list.ItemDelegate {
 	if opts.Spacing == "compact" {
 		return newCompactDelegate(theme, opts)
 	}
-	
+
 	// Otherwise use default delegate
-	return newDefaultDelegate(theme, opts)
+	return filterHighlightDelegate{newDefaultDelegate(theme, opts)}
 }
 
 func newDefaultDelegate(theme Theme, opts ListDelegateOptions) list.DefaultDelegate {
@@ -98,13 +102,13 @@ func newDefaultDelegate(theme Theme, opts ListDelegateOptions) list.DefaultDeleg
 	delegate.Styles.DimmedTitle = delegate.Styles.DimmedTitle.Foreground(theme.Muted)
 	delegate.Styles.DimmedDesc = delegate.Styles.DimmedDesc.Foreground(theme.Muted)
 	delegate.Styles.FilterMatch = delegate.Styles.FilterMatch.Foreground(theme.Secondary).Underline(false)
-	
+
 	// Apply spacing configuration
 	spacing := opts.Spacing
 	if spacing == "" {
 		spacing = "space" // default
 	}
-	
+
 	switch spacing {
 	case "compact":
 		// Only show title, no description
@@ -135,7 +139,7 @@ func newDefaultDelegate(theme Theme, opts ListDelegateOptions) list.DefaultDeleg
 		}
 		delegate.SetSpacing(1)
 	}
-	
+
 	if opts.PaddingLeft > 0 {
 		delegate.Styles.NormalTitle = delegate.Styles.NormalTitle.Padding(0, 0, 0, opts.PaddingLeft)
 		delegate.Styles.NormalDesc = delegate.Styles.NormalDesc.Padding(0, 0, 0, opts.PaddingLeft)
@@ -192,15 +196,15 @@ type metadataDelegate struct {
 
 func newMetadataDelegate(theme Theme, opts ListDelegateOptions) *metadataDelegate {
 	delegate := newDefaultDelegate(theme, opts)
-	
+
 	// Set height to 3 for title + description + metadata
 	delegate.SetHeight(3)
-	
+
 	metadataIndent := opts.MetadataIndent
 	if metadataIndent == 0 {
 		metadataIndent = 1 // Default to 1 space to align with description
 	}
-	
+
 	return &metadataDelegate{
 		defaultDelegate: delegate,
 		theme:           theme,
@@ -223,36 +227,36 @@ func (d *metadataDelegate) Update(msg tea.Msg, m *list.Model) tea.Cmd {
 func (d *metadataDelegate) Render(w io.Writer, m list.Model, index int, item list.Item) {
 	// Check if item implements ItemWithMetadata
 	itemWithMeta, hasMetadata := item.(ItemWithMetadata)
-	
+
 	if !hasMetadata {
 		// Fall back to default rendering
-		d.defaultDelegate.Render(w, m, index, item)
+		renderDefault(d.defaultDelegate, w, m, index, item)
 		return
 	}
-	
+
 	metadata := itemWithMeta.Metadata()
 	if metadata == "" {
 		// No metadata, use default rendering
-		d.defaultDelegate.Render(w, m, index, item)
+		renderDefault(d.defaultDelegate, w, m, index, item)
 		return
 	}
-	
+
 	// Assert to DefaultItem for Title() and Description() access
 	defaultItem, ok := item.(list.DefaultItem)
 	if !ok {
 		// Item doesn't implement DefaultItem, fall back
-		d.defaultDelegate.Render(w, m, index, item)
+		renderDefault(d.defaultDelegate, w, m, index, item)
 		return
 	}
-	
+
 	// Create a wrapper that includes metadata in description
 	wrapper := &metadataItemWrapper{
 		item:     defaultItem,
 		metadata: metadata,
 		indent:   d.metadataIndent,
 	}
-	
-	d.defaultDelegate.Render(w, m, index, wrapper)
+
+	renderDefault(d.defaultDelegate, w, m, index, wrapper)
 }
 
 // metadataItemWrapper wraps a list item and appends metadata to its description.
@@ -314,13 +318,13 @@ func (d *compactDelegate) Update(msg tea.Msg, m *list.Model) tea.Cmd {
 func (d *compactDelegate) Render(w io.Writer, m list.Model, index int, item list.Item) {
 	defaultItem, ok := item.(list.DefaultItem)
 	if !ok {
-		d.defaultDelegate.Render(w, m, index, item)
+		renderDefault(d.defaultDelegate, w, m, index, item)
 		return
 	}
 
 	script := defaultItem.Description()
 	if script == "" {
-		d.defaultDelegate.Render(w, m, index, item)
+		renderDefault(d.defaultDelegate, w, m, index, item)
 		return
 	}
 
@@ -334,7 +338,7 @@ func (d *compactDelegate) Render(w io.Writer, m list.Model, index int, item list
 		script:     script,
 		mutedStyle: mutedStyle,
 	}
-	d.defaultDelegate.Render(w, m, index, wrapper)
+	renderDefault(d.defaultDelegate, w, m, index, wrapper)
 }
 
 type compactItemWrapper struct {
@@ -359,4 +363,46 @@ func (w *compactItemWrapper) FilterValue() string {
 	return w.item.FilterValue()
 }
 
+// renderDefault renders an item with the default delegate. Bubbles skips the
+// selected style while the filter input is active (and strips borders/padding
+// from matched rows), so the selected (first) match is rendered here with the
+// full selected style to show it will run on enter.
+func renderDefault(d list.DefaultDelegate, w io.Writer, m list.Model, index int, item list.Item) {
+	di, ok := item.(list.DefaultItem)
+	if !ok || m.FilterState() != list.Filtering || m.FilterValue() == "" || index != m.Index() || m.Width() <= 0 {
+		d.Render(w, m, index, item)
+		return
+	}
 
+	s := d.Styles
+	textwidth := m.Width() - s.SelectedTitle.GetPaddingLeft() - s.SelectedTitle.GetPaddingRight()
+	title := ansi.Truncate(di.Title(), textwidth, "…")
+
+	unmatched := s.SelectedTitle.Inline(true)
+	matched := unmatched.Inherit(s.FilterMatch)
+	title = lipgloss.StyleRunes(title, m.MatchesForItem(index), matched, unmatched)
+	title = s.SelectedTitle.Render(title)
+
+	if !d.ShowDescription {
+		fmt.Fprint(w, title)
+		return
+	}
+	var lines []string
+	for i, line := range strings.Split(di.Description(), "\n") {
+		if i >= d.Height()-1 {
+			break
+		}
+		lines = append(lines, ansi.Truncate(line, textwidth, "…"))
+	}
+	fmt.Fprintf(w, "%s\n%s", title, s.SelectedDesc.Render(strings.Join(lines, "\n")))
+}
+
+// filterHighlightDelegate wraps the default delegate so the selected match is
+// highlighted while the filter input is active.
+type filterHighlightDelegate struct {
+	list.DefaultDelegate
+}
+
+func (d filterHighlightDelegate) Render(w io.Writer, m list.Model, index int, item list.Item) {
+	renderDefault(d.DefaultDelegate, w, m, index, item)
+}
