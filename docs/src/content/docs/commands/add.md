@@ -1,15 +1,26 @@
 ---
 title: add
-description: Add a new bookmark
+description: Add a new alias
 ---
 
-Add a new bookmark
+Add a new alias
 
 ## Usage
 
 ```bash
-aliases add [alias]
+aliases add [name] [value] [description]
 ```
+
+## Flags
+
+
+
+
+| Flag | Type | Description |
+|------|------|-------------|
+| -c, --config | string | config file path |
+| -y, --yes | bool | skip form, save directly |
+
 
 ## Source
 

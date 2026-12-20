@@ -1,25 +1,25 @@
 ---
 title: edit
-description: Edit a bookmark or open bookmarks file in editor
+description: Edit an alias or open aliases file in editor
 ---
 
-The edit command opens a bookmark for editing or opens the entire bookmarks file in the editor.
-
-### Example
-
-```bash
-# Open all bookmarks in editor
-bookmark edit
-
-# Open specific bookmark in form
-bookmark edit my-alias
-```
+Edit an alias or open aliases file in editor
 
 ## Usage
 
 ```bash
-aliases edit [alias]
+aliases edit [name]
 ```
+
+## Flags
+
+
+
+
+| Flag | Type | Description |
+|------|------|-------------|
+| -c, --config | string | config file path |
+
 
 ## Source
 

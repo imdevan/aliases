@@ -4,17 +4,17 @@ description: Generate shell completion scripts
 ---
 
 Examples:
-  bookmark completion bash > /etc/bash_completion.d/bookmark
-  bookmark completion zsh > ~/.zsh/completion/_bookmark
-  bookmark completion fish > ~/.config/fish/completions/bookmark.fish
-  bookmark completion powershell > bookmark.ps1
+  aliases completion bash > /etc/bash_completion.d/aliases
+  aliases completion zsh > ~/.zsh/completion/_aliases
+  aliases completion fish > ~/.config/fish/completions/aliases.fish
+  aliases completion powershell > aliases.ps1
 
 ## Usage
 
 ```bash
-bookmark completion [bash|zsh|fish|powershell]
+aliases completion [bash|zsh|fish|powershell]
 ```
 
 ## Source
 
-See [completion.go](https://github.com/imdevan/bookmark/blob/main/cmd/bookmark/completion.go) for implementation details.
+See [completion.go](https://github.com/imdevan/aliases/blob/main/cmd/aliases/completion.go) for implementation details.
