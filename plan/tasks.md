@@ -75,7 +75,3 @@ aliases add t1 "echo 'hi'" -> no change
 - [x] 11.2 when filtering highlight the first option, indicating that it will be triggered on enter
   - [x] 11.2.1 add `renderDefault` in `internal/ui/list.go` to apply selected styles to the selected item while the filter input is active
   - [x] 11.2.2 use it in default, metadata, and compact delegates
-
-## Feature 12: temporary aliases
-- [ ] 12.1 aliases that are remove at the end of the session, day, or week
-
