@@ -1,294 +1,171 @@
-/* Bookstore-inspired theme for bookmark documentation */
+/*
+ * "Alias" (2001) inspired theme.
+ * Palette sampled from the series poster: ink black, tarnished gold leaf,
+ * burnt umber and bone-white type. Headings use Bebas Neue, a condensed
+ * caps face in the spirit of the show's logo.
+ */
 
-/* Force accent colors to override Starlight defaults */
-:root,
-:root[data-theme='light'] {
-  --sl-color-accent-low: #d4a574 !important;
-  --sl-color-accent: #8b5a2b !important;
-  --sl-color-accent-high: #5d3a1a !important;
-}
-
-:root[data-theme='dark'] {
-  --sl-color-accent-low: #8b5a2b !important;
-  --sl-color-accent: #e6b87d !important;
-  --sl-color-accent-high: #f5d4a8 !important;
-}
-
-/* Light mode - Warm bookstore atmosphere */
 :root {
-  /* Warm paper and wood tones */
-  --sl-color-bg: #fdfbf7;
-  --sl-color-bg-nav: #f8f4ed;
-  --sl-color-bg-sidebar: #f8f4ed;
-  --sl-color-bg-inline-code: #f0ebe0;
-  
-  /* Rich leather and wood colors - improved contrast */
-  --sl-color-accent-low: #d4a574;
-  --sl-color-accent: #8b5a2b;
-  --sl-color-accent-high: #5d3a1a;
-  
-  /* Text - dark ink on aged paper */
-  --sl-color-text: #2a2420;
-  --sl-color-text-accent: #8b5a2b;
-  --sl-color-gray-1: #2a2420;
-  --sl-color-gray-2: #3d3530;
-  --sl-color-gray-3: #5a4f47;
-  --sl-color-gray-4: #7a6d62;
-  --sl-color-gray-5: #9d9088;
-  --sl-color-gray-6: #c4b8ad;
-  
-  /* Borders - subtle wood grain */
-  --sl-color-hairline-light: #d9cfc4;
-  --sl-color-hairline: #c4b8ad;
-  
-  /* Shadows */
-  --sl-shadow-sm: 0 1px 3px #0000000f;
-  --sl-shadow-md: 0 2px 8px #00000014;
-  --sl-shadow-lg: 0 3px 8px #0000001f;
-  
-  /* Base colors */
-  --sl-color-white: #fdfbf7;
-  --sl-color-black: #2a2420;
-  
-  /* Override Starlight's default colors */
-  --sl-color-text-invert: #fdfbf7;
-  --sl-color-bg-nav-sidebar: #f8f4ed;
-  --sl-color-banner-bg: #f8f4ed;
-  --sl-color-banner-text: #2a2420;
+  --alias-font-display: 'Bebas Neue', 'Archivo Narrow', 'Impact', sans-serif;
+  --alias-font-ui: 'Archivo Narrow', var(--sl-font-system);
+
+  /* Poster palette */
+  --alias-black: #0b0502;
+  --alias-char: #15110c;
+  --alias-soot: #1f1a13;
+  --alias-umber: #542c0a;
+  --alias-bronze: #6f4f1f;
+  --alias-copper: #966928;
+  --alias-gold: #bc9b5e;
+  --alias-gilt: #e1c78d;
+  --alias-bone: #e1d3b6;
+  --alias-paper: #f3ecdd;
 }
 
-/* Force background colors in light mode */
-:root:not([data-theme='dark']) body {
-  background-color: var(--sl-color-bg) !important;
-  color: var(--sl-color-text) !important;
-}
-
-:root:not([data-theme='dark']) .sidebar-pane {
-  background-color: var(--sl-color-bg-sidebar) !important;
-}
-
-:root:not([data-theme='dark']) header {
-  background-color: var(--sl-color-bg-nav) !important;
-  border-bottom-color: var(--sl-color-hairline) !important;
-}
-
-:root:not([data-theme='dark']) .right-sidebar {
-  background-color: var(--sl-color-bg) !important;
-}
-
-:root:not([data-theme='dark']) main {
-  background-color: var(--sl-color-bg) !important;
-}
-
-:root:not([data-theme='dark']) nav a {
-  color: var(--sl-color-gray-2) !important;
-}
-
-:root:not([data-theme='dark']) nav a:hover {
-  background-color: var(--sl-color-bg-inline-code) !important;
-  color: var(--sl-color-text) !important;
-}
-
-:root:not([data-theme='dark']) nav a[aria-current='page'] {
-  background-color: var(--sl-color-accent-low) !important;
-  color: var(--sl-color-white) !important;
-  font-weight: 600 !important;
-}
-
-:root:not([data-theme='dark']) a {
-  color: var(--sl-color-accent) !important;
-}
-
-:root:not([data-theme='dark']) a:hover {
-  color: var(--sl-color-accent-high) !important;
-}
-
-:root:not([data-theme='dark']) .right-sidebar a {
-  color: var(--sl-color-gray-3) !important;
-}
-
-:root:not([data-theme='dark']) .right-sidebar a:hover {
-  color: var(--sl-color-text) !important;
-}
-
-:root:not([data-theme='dark']) h1,
-:root:not([data-theme='dark']) h2,
-:root:not([data-theme='dark']) h3,
-:root:not([data-theme='dark']) h4,
-:root:not([data-theme='dark']) h5,
-:root:not([data-theme='dark']) h6 {
-  color: var(--sl-color-text) !important;
-}
-
-:root:not([data-theme='dark']) code:not(pre code) {
-  background: var(--sl-color-bg-inline-code) !important;
-  border-color: var(--sl-color-hairline-light) !important;
-  color: var(--sl-color-accent-high) !important;
-}
-
-:root:not([data-theme='dark']) pre {
-  background: var(--sl-color-bg-nav) !important;
-  border-color: var(--sl-color-hairline) !important;
-}
-
-:root:not([data-theme='dark']) th {
-  background: var(--sl-color-bg-nav) !important;
-  border-bottom-color: var(--sl-color-hairline) !important;
-}
-
-:root:not([data-theme='dark']) td {
-  border-top-color: var(--sl-color-hairline-light) !important;
-}
-
-:root:not([data-theme='dark']) tr:hover {
-  background: var(--sl-color-bg-inline-code) !important;
-}
-
-:root:not([data-theme='dark']) blockquote {
-  background: var(--sl-color-bg-inline-code) !important;
-  border-left-color: var(--sl-color-accent) !important;
-  color: var(--sl-color-gray-3) !important;
-}
-
-/* Dark mode - Cozy evening bookstore */
+/* Dark mode (default): black poster ground, gold-leaf accents, bone type */
+:root,
 :root[data-theme='dark'] {
-  /* Deep wood and leather tones */
-  --sl-color-bg: #1c1714;
-  --sl-color-bg-nav: #252018;
-  --sl-color-bg-sidebar: #252018;
-  --sl-color-bg-inline-code: #2d2720;
-  
-  /* Warm amber and brass accents - improved contrast */
-  --sl-color-accent-low: #8b5a2b;
-  --sl-color-accent: #e6b87d;
-  --sl-color-accent-high: #f5d4a8;
-  
-  /* Text - bright cream on dark wood for better readability */
-  --sl-color-text: #f5ede3;
-  --sl-color-text-accent: #e6b87d;
-  --sl-color-gray-1: #f5ede3;
-  --sl-color-gray-2: #e8dfd5;
-  --sl-color-gray-3: #d9cfc4;
-  --sl-color-gray-4: #b5a99f;
-  --sl-color-gray-5: #8b7f76;
-  --sl-color-gray-6: #6b5f56;
-  
-  /* Borders - dark wood grain */
-  --sl-color-hairline-light: #3d3530;
-  --sl-color-hairline: #2d2720;
-  
-  /* Shadows */
+  --sl-color-accent-low: var(--alias-umber) !important;
+  --sl-color-accent: var(--alias-gold) !important;
+  --sl-color-accent-high: var(--alias-gilt) !important;
+
+  --sl-color-bg: var(--alias-black);
+  --sl-color-bg-nav: #000000;
+  --sl-color-bg-sidebar: var(--alias-char);
+  --sl-color-bg-inline-code: var(--alias-soot);
+
+  --sl-color-text: #efe6d2;
+  --sl-color-text-accent: var(--alias-gold);
+  --sl-color-white: #f7f0e1;
+  --sl-color-gray-1: #efe6d2;
+  --sl-color-gray-2: var(--alias-bone);
+  --sl-color-gray-3: #c4b596;
+  --sl-color-gray-4: #9a8b6c;
+  --sl-color-gray-5: #5e5440;
+  --sl-color-gray-6: #2a241a;
+  --sl-color-black: var(--alias-black);
+
+  --sl-color-hairline-light: #2e2719;
+  --sl-color-hairline: #3d3320;
+
   --sl-shadow-sm: 0 1px 4px #0000004d;
   --sl-shadow-md: 0 2px 12px #00000066;
   --sl-shadow-lg: 0 3px 10px #0000004d;
-  
-  --sl-color-white: #f5ede3;
-  --sl-color-black: #1c1714;
 }
 
-/* Code blocks - aged parchment style */
-pre {
-  border-radius: 6px;
-  border: 1px solid var(--sl-color-hairline) !important;
-  box-shadow: var(--sl-shadow-md);
+/* Light mode: bone paper, ink type, bronze accents */
+:root[data-theme='light'] {
+  --sl-color-accent-low: var(--alias-gilt) !important;
+  --sl-color-accent: var(--alias-bronze) !important;
+  --sl-color-accent-high: #3a2708 !important;
+
+  --sl-color-bg: var(--alias-paper);
+  --sl-color-bg-nav: #ebe2cf;
+  --sl-color-bg-sidebar: #ebe2cf;
+  --sl-color-bg-inline-code: var(--alias-bone);
+
+  --sl-color-text: #1a140c;
+  --sl-color-text-accent: var(--alias-bronze);
+  --sl-color-white: #1a140c;
+  --sl-color-gray-1: #1a140c;
+  --sl-color-gray-2: #2f271b;
+  --sl-color-gray-3: #4d4130;
+  --sl-color-gray-4: #6e5f47;
+  --sl-color-gray-5: #9a8a6c;
+  --sl-color-gray-6: #cdbf9f;
+  --sl-color-black: var(--alias-paper);
+
+  --sl-color-hairline-light: #ddd0b4;
+  --sl-color-hairline: #c9b994;
+
+  --sl-shadow-sm: 0 1px 3px #0000000f;
+  --sl-shadow-md: 0 2px 8px #00000014;
+  --sl-shadow-lg: 0 3px 8px #0000001f;
 }
 
-:root[data-theme='dark'] pre {
-  border-color: var(--sl-color-hairline-light) !important;
+/* ---------- Base ---------- */
+
+body {
+  background-color: var(--sl-color-bg);
+  color: var(--sl-color-text);
 }
 
-:root:not([data-theme='dark']) pre {
-  border-color: var(--sl-color-hairline) !important;
+/* Gold-leaf spotlight behind the page, like the poster backdrop */
+:root[data-theme='dark'] body {
+  background-image: radial-gradient(
+    ellipse 70% 45% at 60% 0%,
+    rgb(188 155 94 / 0.1),
+    transparent 70%
+  );
+  background-attachment: fixed;
 }
 
-/* Expressive code block overrides: styling directly on header and pre instead of the parent frame */
-.expressive-code .frame {
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
+main {
+  background: transparent;
 }
 
-.expressive-code figcaption.header {
-  border: 1px solid var(--sl-color-hairline) !important;
-  border-radius: 6px 6px 0 0 !important;
+/* ---------- Header: always black, like the poster's lower third ---------- */
+
+header.header {
+  background: #000000 !important;
+  border-bottom: 1px solid var(--alias-bronze) !important;
+  /* Header is dark in both themes, so keep its type and controls light */
+  --sl-color-text: #f7f0e1;
+  --sl-color-white: #f7f0e1;
+  --sl-color-gray-1: #f7f0e1;
+  --sl-color-gray-2: var(--alias-bone);
+  --sl-color-gray-5: #5e5440;
+  --sl-color-gray-6: #2a241a;
+  --sl-color-black: var(--alias-black);
+  --sl-color-bg-nav: #000000;
+  --sl-color-hairline: #3d3320;
+  --sl-color-hairline-light: #2e2719;
+  --sl-color-text-accent: var(--alias-gold);
+  --sl-color-accent: var(--alias-gold);
+  --sl-color-accent-high: var(--alias-gilt);
 }
 
-/* Standalone pre (when there is no header) */
-.expressive-code pre {
-  border: 1px solid var(--sl-color-hairline) !important;
-  border-radius: 6px !important;
-  box-shadow: var(--sl-shadow-md) !important;
+header.header a,
+header.header button,
+header.header select,
+header.header svg {
+  color: var(--alias-bone);
 }
 
-/* Pre when preceded by a header */
-.expressive-code figcaption.header + pre {
-  border-top: none !important;
-  border-radius: 0 0 6px 6px !important;
-}
+/* ---------- Typography ---------- */
 
-:root[data-theme='dark'] .expressive-code figcaption.header {
-  border-color: var(--sl-color-hairline-light) !important;
-}
-
-:root[data-theme='dark'] .expressive-code pre {
-  border-color: var(--sl-color-hairline-light) !important;
-}
-
-:root:not([data-theme='dark']) .expressive-code figcaption.header {
-  border-color: var(--sl-color-hairline) !important;
-}
-
-:root:not([data-theme='dark']) .expressive-code pre {
-  border-color: var(--sl-color-hairline) !important;
-}
-
-/* Ensure code blocks have borders on all sides */
-pre code {
-  display: block;
-}
-
-/* Inline code - subtle highlight */
-code:not(pre code) {
-  padding: 0.2em 0.4em;
-  border-radius: 4px;
-  font-size: 0.9em;
-  background: var(--sl-color-bg-inline-code);
-  border: 1px solid var(--sl-color-hairline-light);
-}
-
-/* Tables - classic ledger style */
-.sl-markdown-content table {
-  display: table;
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: var(--sl-shadow-sm);
-}
-
-.sl-markdown-content th {
-  background: var(--sl-color-bg-nav);
-  font-weight: 600;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--alias-font-display);
+  font-weight: 400 !important;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 0.85em;
-  letter-spacing: 0.05em;
-  padding: 0.85rem 1rem;
-  border-bottom: 2px solid var(--sl-color-hairline);
+  color: var(--sl-color-white);
 }
 
-.sl-markdown-content td {
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--sl-color-hairline-light);
+.sl-markdown-content h2 {
+  border-bottom: 1px solid var(--sl-color-hairline);
+  padding-bottom: 0.15em;
 }
 
-.sl-markdown-content tr:hover {
-  background: var(--sl-color-bg-inline-code);
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  color: var(--sl-color-accent);
 }
 
-/* Links - warm hover effect */
+/* Page title: tighter, bigger, like a title card */
+h1#_top {
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
 a {
+  color: var(--sl-color-accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
@@ -299,184 +176,61 @@ a:hover {
   text-decoration-color: var(--sl-color-accent-high);
 }
 
-/* Sidebar - bookshelf aesthetic */
-.sidebar {
-  border-right: 1px solid var(--sl-color-hairline);
+/* ---------- Sidebar ---------- */
+
+.sidebar-pane {
+  background-color: var(--sl-color-bg-sidebar) !important;
+  border-right: 1px solid var(--sl-color-hairline-light);
 }
 
-:root[data-theme='dark'] .sidebar {
-  border-right-color: var(--sl-color-hairline-light);
+.sidebar-content {
+  font-family: var(--alias-font-ui);
 }
 
-/* Navigation - library catalog feel */
+.sidebar-content summary .group-label .large {
+  font-family: var(--alias-font-display);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sl-color-accent);
+}
+
 nav a {
-  border-radius: 6px;
+  border-radius: 0;
   transition: background-color 0.2s ease, color 0.2s ease;
-  padding: 0.5rem 0.75rem;
 }
 
-nav a:hover {
-  background-color: var(--sl-color-bg-inline-code);
-}
-
-nav a[aria-current='page'] {
-  background-color: var(--sl-color-accent-low);
-  color: var(--sl-color-white);
-  font-weight: 600 !important;
-}
-
-:root[data-theme='dark'] nav a[aria-current='page'] {
-  background-color: var(--sl-color-accent-low);
-  color: var(--sl-color-white);
-  font-weight: 600 !important;
-}
-
-/* Blockquotes - margin notes style */
-blockquote {
-  border-left: 3px solid var(--sl-color-accent);
-  padding-left: 1.5rem;
-  margin-left: 0;
-  font-style: italic;
-  color: var(--sl-color-gray-3);
-  background: var(--sl-color-bg-inline-code);
-  padding: 1rem 1rem 1rem 1.5rem;
-  border-radius: 0 6px 6px 0;
-}
-
-/* Cards and containers - book cover style */
-.card, .sl-container {
-  border-radius: 6px;
-  border: 1px solid var(--sl-color-hairline-light);
-}
-
-/* Better spacing for API docs */
-.api-section {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--sl-color-hairline-light);
-}
-
-/* Header - bookstore sign aesthetic */
-header {
-  border-bottom: 1px solid var(--sl-color-hairline);
-  background: var(--sl-color-bg-nav);
-}
-
-/* Search - card catalog style */
-.search-input {
-  border-radius: 6px;
-  border: 1px solid var(--sl-color-hairline);
-  background: var(--sl-color-bg);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-input:focus {
-  border-color: var(--sl-color-accent);
-  box-shadow: 0 0 0 3px var(--sl-color-accent-low);
-  outline: none;
-}
-
-/* Buttons - warm interactive style */
-button, .button {
-  border-radius: 6px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: all 0.2s ease;
-  border: 1px solid var(--sl-color-hairline);
-}
-
-button:hover, .button:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--sl-shadow-lg);
-  border-color: var(--sl-color-accent);
-}
-
-/* Content area - warm reading background */
-main {
-  background: var(--sl-color-bg);
-}
-
-/* Improve heading contrast */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--sl-color-text);
-  font-weight: 600;
-}
-
-/* Dark mode specific improvements */
-:root[data-theme='dark'] h1,
-:root[data-theme='dark'] h2,
-:root[data-theme='dark'] h3,
-:root[data-theme='dark'] h4,
-:root[data-theme='dark'] h5,
-:root[data-theme='dark'] h6 {
-  color: var(--sl-color-gray-1);
-}
-
-/* Sidebar text in dark mode */
-:root[data-theme='dark'] .sidebar {
-  color: var(--sl-color-gray-1);
-}
-
-:root[data-theme='dark'] nav a {
+.sidebar-content a {
   color: var(--sl-color-gray-2);
 }
 
-:root[data-theme='dark'] nav a:hover {
-  color: var(--sl-color-gray-1);
-}
-
-/* Badge/tag styling - bookmarks */
-.badge, .tag {
-  background: var(--sl-color-accent-low);
+.sidebar-content a:hover {
+  background-color: var(--sl-color-bg-inline-code);
   color: var(--sl-color-white);
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  font-size: 0.85em;
-  font-weight: 500;
 }
 
-/* Scrollbar - subtle wood tone */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+/* Current page: inverted block, echoing the logo's "S" */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+  background-color: var(--sl-color-white) !important;
+  color: var(--sl-color-bg) !important;
+  font-weight: 600 !important;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--sl-color-bg-nav);
+/* ---------- "On this page" ---------- */
+
+.right-sidebar {
+  font-family: var(--alias-font-ui);
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--sl-color-hairline);
-  border-radius: 5px;
+.right-sidebar a {
+  color: var(--sl-color-gray-3);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--sl-color-accent);
+.right-sidebar a:hover {
+  color: var(--sl-color-white);
 }
 
-/* Remove borders from main content and right sidebar */
-.main-frame,
-.content-panel,
-.right-sidebar,
-.sl-markdown-content,
-article {
-  border: none !important;
-  box-shadow: none !important;
-}
-
-/* Remove borders from "On this page" section */
-.right-sidebar-panel,
-.right-sidebar-container,
-nav[aria-labelledby="starlight__on-this-page"] {
-  box-shadow: none !important;
-}
-
-/* Clean up any container borders */
-.sl-container {
-  border: none !important;
-}
-
-/* Active state for "On this page" items */
 .right-sidebar a[aria-current='true'],
 .right-sidebar a[aria-current='page'] {
   color: var(--sl-color-accent) !important;
@@ -484,13 +238,159 @@ nav[aria-labelledby="starlight__on-this-page"] {
   box-shadow: inset 3px 0 0 var(--sl-color-accent) !important;
 }
 
-:root:not([data-theme='dark']) .right-sidebar a[aria-current='true'],
-:root:not([data-theme='dark']) .right-sidebar a[aria-current='page'] {
-  color: var(--sl-color-accent) !important;
-  box-shadow: inset 3px 0 0 var(--sl-color-accent) !important;
+/* ---------- Code ---------- */
+
+code:not(pre code) {
+  padding: 0.15em 0.4em;
+  border-radius: 2px;
+  font-size: 0.9em;
+  background: var(--sl-color-bg-inline-code);
+  border: 1px solid var(--sl-color-hairline-light);
+  color: var(--sl-color-accent-high);
 }
 
-:root[data-theme='dark'] .right-sidebar a[aria-current='true'],
-:root[data-theme='dark'] .right-sidebar a[aria-current='page'] {
-  box-shadow: inset 3px 0 0 var(--sl-color-accent) !important;
+:root[data-theme='light'] code:not(pre code) {
+  color: var(--alias-umber);
+}
+
+.expressive-code .frame {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.expressive-code figcaption.header {
+  border: 1px solid var(--sl-color-hairline) !important;
+  border-radius: 2px 2px 0 0 !important;
+}
+
+.expressive-code pre {
+  border: 1px solid var(--sl-color-hairline) !important;
+  border-left: 3px solid var(--sl-color-accent) !important;
+  border-radius: 2px !important;
+  box-shadow: var(--sl-shadow-md) !important;
+}
+
+.expressive-code figcaption.header + pre {
+  border-top: none !important;
+  border-radius: 0 0 2px 2px !important;
+}
+
+pre code {
+  display: block;
+}
+
+/* ---------- Tables: dossier style ---------- */
+
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--sl-color-hairline);
+  box-shadow: var(--sl-shadow-sm);
+}
+
+.sl-markdown-content th {
+  background: var(--sl-color-white);
+  color: var(--sl-color-bg);
+  font-family: var(--alias-font-ui);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+  padding: 0.7rem 1rem;
+  border-bottom: none;
+}
+
+.sl-markdown-content td {
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content tr:hover {
+  background: var(--sl-color-bg-inline-code);
+}
+
+/* ---------- Blockquotes ---------- */
+
+blockquote {
+  border-left: 3px solid var(--sl-color-accent);
+  margin-left: 0;
+  font-style: italic;
+  color: var(--sl-color-gray-3);
+  background: var(--sl-color-bg-inline-code);
+  padding: 1rem 1rem 1rem 1.5rem;
+}
+
+/* ---------- Controls ---------- */
+
+.sl-link-button,
+button,
+.button {
+  border-radius: 0;
+  font-family: var(--alias-font-ui);
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+}
+
+.sl-link-button.primary {
+  background: var(--sl-color-white);
+  color: var(--sl-color-bg);
+  border-color: var(--sl-color-white);
+  text-transform: uppercase;
+}
+
+.sl-link-button.primary:hover {
+  background: var(--sl-color-accent);
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-bg);
+}
+
+site-search button[data-open-modal] {
+  border-radius: 0;
+  border-color: var(--sl-color-hairline) !important;
+  background: var(--alias-char);
+}
+
+/* ---------- Misc ---------- */
+
+.badge,
+.tag {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+  padding: 0.25rem 0.6rem;
+  border-radius: 0;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.main-frame,
+.content-panel,
+.right-sidebar,
+.sl-markdown-content,
+article {
+  box-shadow: none !important;
+}
+
+::selection {
+  background: var(--sl-color-accent);
+  color: var(--alias-black);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sl-color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sl-color-hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sl-color-accent);
 }

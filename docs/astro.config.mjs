@@ -19,8 +19,14 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: config.github },
 			],
 			customCss: [
+				'@fontsource/bebas-neue/400.css',
+				'@fontsource/archivo-narrow/400.css',
+				'@fontsource/archivo-narrow/600.css',
 				'./src/styles/custom.css',
 			],
+			components: {
+				SiteTitle: './src/components/SiteTitle.astro',
+			},
 			sidebar: sidebar,
 		}),
 	],
